@@ -11,11 +11,8 @@
 //   assets/entete         carte « fiche employé » + trame de points de l'accueil
 //   assets/presentation   texte de présentation
 //   assets/titre-*        titres de section, façon portfolio (« ── Travail »)
-//   assets/of-*           liste des réalisations en ordres de fabrication, une image par OF
-//   assets/depot-*        cartes des dépôts de code
 //   assets/stack          logos des technos des réalisations, en points
-//   assets/certif-*       certifications et formations, une image par ligne
-//   assets/veille, assets/bouton-*
+//   assets/bouton-*       boutons de contact
 //   README.md             assemblé ici : une image par lien, puisqu'une image
 //                         SVG n'est pas cliquable à l'intérieur sur GitHub
 //
@@ -229,7 +226,7 @@ function couleur(hex, T) {
 
 // Grille de 20 × 20 points par logo : assez fine pour les logos à traits fins
 // (Kali, Cisco), assez grosse pour garder l'effet de trame
-const N = 20, PAS = 1.75, TUILE = 42, PAD = (TUILE - N * PAS) / 2 + PAS / 2;
+const N = 20, PAS = 2.3, TUILE = 58, PAD = (TUILE - N * PAS) / 2 + PAS / 2;
 const iconesCache = new Map();
 async function icone(slug) {
   if (iconesCache.has(slug)) return iconesCache.get(slug);
@@ -252,30 +249,32 @@ async function icone(slug) {
 
 async function stack(nom, T) {
   // Carte comme l'en-tête : le rendu ne dépend pas du fond de la page GitHub
-  const M = 20, COL = 100, GAP = 8, LIGNE = TUILE + 24;
-  const largeur = M * 2 + COL + Math.max(...FAMILLES.map(([, l]) => l.length)) * (TUILE + GAP) - GAP;
-  const hauteur = M * 2 + FAMILLES.length * LIGNE - 8;
+  // Toute la largeur de l'en-tête (960) : 13 logos par ligne, rangés par
+  // famille à la suite, sans colonne de libellés
+  const PAR_LIGNE = 13, M = 24, LIGNE = TUILE + 26;
+  const GAP = (W - 2 * M - PAR_LIGNE * TUILE) / (PAR_LIGNE - 1);
+  const tous = FAMILLES.flatMap(([, l]) => l);
+  const largeur = W, hauteur = M * 2 + Math.ceil(tous.length / PAR_LIGNE) * LIGNE - 10;
   // Grille éteinte d'une tuile, dessinée une fois et réutilisée (<use>) : fichier plus léger
   const eteinte = [];
-  for (let r = 0; r < N; r++) for (let q = 0; q < N; q++) eteinte.push({ x: PAD + q * PAS, y: PAD + r * PAS, r: 0.3, c: T.off });
+  for (let r = 0; r < N; r++) for (let q = 0; q < N; q++) eteinte.push({ x: PAD + q * PAS, y: PAD + r * PAS, r: 0.4, c: T.off });
   const tuiles = [], pts = [], noms = [];
   let titres = [];
-  for (const [f, [famille, slugs]] of FAMILLES.entries()) {
-    const y0 = M + f * LIGNE;
-    tuiles.push(`<text x="${M}" y="${y0 + TUILE / 2 + 4}" font-family="${MONO}" font-size="10" fill="${T.muted}">${esc(famille)}</text>`);
-    for (const [i, slug] of slugs.entries()) {
+  for (const [n, slug] of tous.entries()) {
+    {
       const { title, hex, cov } = await icone(slug);
-      const x0 = M + COL + i * (TUILE + GAP);
+      const y0 = M + Math.floor(n / PAR_LIGNE) * LIGNE;
+      const x0 = r1(M + (n % PAR_LIGNE) * (TUILE + GAP));
       const c = couleur(hex, T);
       titres.push(title);
-      tuiles.push(`<rect x="${x0 + 0.5}" y="${y0 + 0.5}" width="${TUILE - 1}" height="${TUILE - 1}" rx="7" fill="${T.surface}" stroke="${T.line}"/>`, `<use href="#eteinte" x="${x0}" y="${y0}"/>`);
+      tuiles.push(`<rect x="${x0 + 0.5}" y="${y0 + 0.5}" width="${TUILE - 1}" height="${TUILE - 1}" rx="9" fill="${T.surface}" stroke="${T.line}"/>`, `<use href="#eteinte" x="${x0}" y="${y0}"/>`);
       // Points allumés selon le logo, sur la grille éteinte (comme une matrice de LED)
       for (let r = 0; r < N; r++) for (let q = 0; q < N; q++) {
         const v = cov[r * N + q];
-        if (v > 0.1) pts.push({ x: x0 + PAD + q * PAS, y: y0 + PAD + r * PAS, r: Math.round((0.4 + 0.42 * Math.min(1, v * 1.3)) * 8) / 8, c });
+        if (v > 0.1) pts.push({ x: x0 + PAD + q * PAS, y: y0 + PAD + r * PAS, r: Math.round((0.5 + 0.55 * Math.min(1, v * 1.3)) * 8) / 8, c });
       }
       const label = NOMS[slug.replace('~', '')] || title;
-      noms.push(`<text x="${x0 + TUILE / 2}" y="${y0 + TUILE + 12}" text-anchor="middle" font-family="${MONO}" font-size="${label.length > 8 ? 7 : 8}" fill="${T.muted}">${esc(label)}</text>`);
+      noms.push(`<text x="${x0 + TUILE / 2}" y="${y0 + TUILE + 14}" text-anchor="middle" font-family="${MONO}" font-size="${label.length > 9 ? 8 : 9}" fill="${T.muted}">${esc(label)}</text>`);
     }
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${largeur}" height="${hauteur}" viewBox="0 0 ${largeur} ${hauteur}" role="img" aria-labelledby="titre">
@@ -365,53 +364,6 @@ async function presentation(T) {
   return svg(W, h, [...PRESENTATION, PRINCIPE].join(' ').replaceAll('**', ''), `${carte(W, h, T)}\n${corps}`);
 }
 
-// --- États, comme sur remim.me : trois tirets qui se remplissent -------------------
-const ETATS = { cours: ['En cours', 2, 'busy'], preparation: ['En préparation', 1, 'busy'] };
-const tirets = (x, y, n, couleur, T) => [0, 1, 2].map((i) => `<rect x="${x + i * 14}" y="${y}" width="11" height="3" rx="1.5" fill="${i < n ? couleur : T.vide}"/>`).join('');
-
-// --- Certifications et formations -----------------------------------------------------
-const CERTIFS = [
-  ['16 nov. 2026', 'Claude Code 101', 'Anthropic · Claude Academy', 'verifier', 'https://academy.claude.com/verify/50689eb47e290b9c3abc1fa18657c6f9'],
-  ['16 nov. 2026', 'Claude Code in Action', 'Anthropic · Claude Academy', 'verifier', 'https://academy.claude.com/verify/00a04007e0c63aef2c341c1e5ca78024'],
-  ['16 nov. 2026', 'Introduction to Model Context Protocol', 'Anthropic · Claude Academy', 'verifier', 'https://academy.claude.com/verify/31bc905f25153b6b1eb2cdc0407801a7'],
-  ['15 oct. 2026', 'QWeb : rapports Open-Prod', '1Life · formation', 'cours', 'https://remim.me/#certifications'],
-  ['oct. 2026', 'Indicateurs et tableaux de bord Open-Prod', '1Life · formation', 'suivie', 'https://remim.me/#certifications'],
-  ['oct. 2026', 'MCD et reprise de données Open-Prod', '1Life · formation', 'suivie', 'https://remim.me/#certifications'],
-  ['', 'GitHub Foundations', 'GitHub · certification', 'preparation', 'https://github.com/moreauremi/git-sandbox/blob/main/plan-revision.md'],
-];
-async function certif([date, nom, org, etat], T) {
-  const h = 56;
-  let corps = `${carte(W, h, T, 12)}
-<text x="24" y="${h / 2 + 4}" font-family="${MONO}" font-size="12" fill="${T.muted}">${esc(date || '—')}</text>
-<text x="168" y="${h / 2 + 5}" font-family="${SANS}" font-size="15" font-weight="600" fill="${T.ink}">${esc(nom)}</text>
-<text x="560" y="${h / 2 + 4.5}" font-family="${SANS}" font-size="13.5" fill="${T.soft}">${esc(org)}</text>`;
-  if (etat === 'verifier') corps += `\n<text x="${W - 28}" y="${h / 2 + 4.5}" text-anchor="end" font-family="${MONO}" font-size="12.5" fill="${T.accent}">Vérifier ↗</text>`;
-  else if (etat === 'suivie') corps += `\n${tirets(W - 150, h / 2 - 1, 3, T.ok, T)}<text x="${W - 28}" y="${h / 2 + 4.5}" text-anchor="end" font-family="${SANS}" font-size="13.5" fill="${T.ok}">Suivie</text>`;
-  else corps += `\n${tirets(W - 172, h / 2 - 1, ETATS[etat][1], T[ETATS[etat][2]], T)}<text x="${W - 28}" y="${h / 2 + 4.5}" text-anchor="end" font-family="${SANS}" font-size="13.5" fill="${T[ETATS[etat][2]]}">${esc(ETATS[etat][0])}</text>`;
-  return svg(W, h, `${date} ${nom}, ${org}`, corps);
-}
-
-// --- Veille -------------------------------------------------------------------------
-const VEILLE = [
-  ['01', 'Cybersécurité', 'La cybersécurité des PME industrielles'],
-  ['02', 'Intelligence artificielle', "L'IA dans les entreprises : usages, risques et encadrement"],
-  ['03', 'Facturation électronique', 'La facturation électronique obligatoire (réforme 2026-2027)'],
-];
-async function veille(T) {
-  const h = 196, tw = (W - 80 - 2 * 16) / 3;
-  let corps = `${carte(W, h, T)}
-<text x="40" y="40" font-family="${MONO}" font-size="12" fill="${T.muted}">Collecte chaque lundi · résumés par IA · synthèses commentées · sur mon homelab</text>
-<text x="${W - 40}" y="40" text-anchor="end" font-family="${MONO}" font-size="12.5" fill="${T.accent}">remim.me/veille →</text>`;
-  for (const [i, [n, nom, sujet]] of VEILLE.entries()) {
-    const x = 40 + i * (tw + 16);
-    corps += `\n<rect x="${x + 0.5}" y="60.5" width="${tw - 1}" height="${h - 92}" rx="10" fill="${T.surface}" stroke="${T.line}"/>
-<text x="${x + 18}" y="88" font-family="${MONO}" font-size="11.5" fill="${T.accent}">${n}</text>
-<text x="${x + 18}" y="114" font-family="${SANS}" font-size="16" font-weight="600" fill="${T.ink}">${esc(nom)}</text>`;
-    corps += (await couper(sujet, 13, tw - 36)).slice(0, 2).map((l, j) => `\n<text x="${x + 18}" y="${138 + j * 19}" font-family="${SANS}" font-size="13" fill="${T.muted}">${tspans(l, T)}</text>`).join('');
-  }
-  return svg(W, h, `Veille technologique : ${VEILLE.map(([, n, s]) => `${n}, ${s}`).join(' ; ')}. Synthèses sur remim.me/veille.`, corps);
-}
-
 // --- Boutons de contact ----------------------------------------------------------------
 const BOUTONS = [
   ['site', 'remim.me', '→', true],
@@ -427,14 +379,12 @@ async function bouton([, txt, fleche, plein], T) {
 // --- Écriture des images ----------------------------------------------------------------
 THEMES.sombre.surface2 = '#1b1a18';
 THEMES.clair.surface2 = '#ebe8e1';
-const SECTIONS = { nomenclature: ['Nomenclature', 'Technos'], parcours: ['Parcours', 'Certifications et formations'], veille: ['Veille', 'Veille technologique'], contact: ['Contact', 'Me joindre'] };
+const SECTIONS = { nomenclature: ['Nomenclature', 'Technos'], contact: ['Contact', 'Me joindre'] };
 for (const [nom, T] of Object.entries(THEMES)) {
   ecrire(`entete-${nom}.svg`, await entete(nom, T));
   ecrire(`stack-${nom}.svg`, await stack(nom, T));
   ecrire(`presentation-${nom}.svg`, await presentation(T));
   for (const [id, [s, t]] of Object.entries(SECTIONS)) ecrire(`titre-${id}-${nom}.svg`, await titre(s, t, T));
-  for (const [i, c] of CERTIFS.entries()) ecrire(`certif-${i + 1}-${nom}.svg`, await certif(c, T));
-  ecrire(`veille-${nom}.svg`, await veille(T));
   for (const b of BOUTONS) ecrire(`bouton-${b[0]}-${nom}.svg`, await bouton(b, T));
 }
 await navigateur.close();
@@ -453,15 +403,7 @@ ${pic('presentation', altPresentation)}
 
 ${pic('titre-nomenclature', '── Nomenclature : Technos')}
 
-${pic('stack', 'Technos de mes réalisations, par famille. Systèmes : Ubuntu, Debian, Windows, Linux Mint, Kali Linux, Proxmox, VirtualBox, Docker. Réseau : Tailscale, Cloudflare, Nginx, Apache, Cisco, Wireshark, OpenID, PowerShell, Bash. ERP et données : Odoo (Open-Prod), PostgreSQL, MariaDB, SQLite, pandas, Plotly, Streamlit. Développement : Rust, htmx, Python, PHP, JavaScript, HTML, CSS, Vite. Outils : Git, GitHub, GitHub Actions, Claude Code, Markdown, FFmpeg, Lighthouse.', '').replace(' width=""', '')}
-
-${pic('titre-parcours', '── Parcours : Certifications et formations')}
-
-${CERTIFS.map(([date, nom, org, , href], i) => lien(href, `certif-${i + 1}`, `${date} ${nom}, ${org}`)).join('\n')}
-
-${pic('titre-veille', '── Veille : Veille technologique')}
-
-${lien('https://remim.me/veille/', 'veille', `Veille technologique, collectée chaque lundi sur mon homelab : ${VEILLE.map(([, n, s]) => `${n} (${s})`).join(', ')}.`)}
+${pic('stack', 'Technos de mes réalisations, par famille. Systèmes : Ubuntu, Debian, Windows, Linux Mint, Kali Linux, Proxmox, VirtualBox, Docker. Réseau : Tailscale, Cloudflare, Nginx, Apache, Cisco, Wireshark, OpenID, PowerShell, Bash. ERP et données : Odoo (Open-Prod), PostgreSQL, MariaDB, SQLite, pandas, Plotly, Streamlit. Développement : Rust, htmx, Python, PHP, JavaScript, HTML, CSS, Vite. Outils : Git, GitHub, GitHub Actions, Claude Code, Markdown, FFmpeg, Lighthouse.')}
 
 ${pic('titre-contact', '── Contact : Me joindre')}
 

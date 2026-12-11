@@ -348,7 +348,6 @@ const PRESENTATION = [
   "Bonjour, je suis Rémi. Étudiant en BTS SIO option SLAM à MyDigitalSchool Nantes, je suis en alternance comme **consultant ERP chez 1Life**, intégrateur d'Open-Prod pour les PME industrielles, au sein du groupe Visiativ.",
   "J'y fais le lien entre les besoins des utilisateurs et les outils qui y répondent. Chez moi, sur un **homelab Proxmox** joignable par VPN, j'héberge **Dashu**, mon espace de travail sauvegardé chaque nuit, mais aussi mon portfolio, mon agent IA Hermès et une instance de Claude Code.",
 ];
-const PRINCIPE = "Mon portfolio est organisé comme l'outil que je paramètre au quotidien : chaque réalisation est un **ordre de fabrication**, avec son état, son poste de charge et sa nomenclature.";
 async function presentation(T) {
   const px = 16, lh = 26, max = W - 80;
   let y = 44, corps = '';
@@ -356,12 +355,9 @@ async function presentation(T) {
     for (const l of await couper(p, px, max)) { corps += `<text x="40" y="${y}" font-family="${SANS}" font-size="${px}" fill="${T.soft}">${tspans(l, T)}</text>\n`; y += lh; }
     y += 12;
   }
-  y += 4;
-  corps += `<path d="M40 ${y - 22.5}h${W - 80}" stroke="${T.line}"/>\n`;
-  y += 8;
-  for (const l of await couper(PRINCIPE, 14, max - 30)) { corps += `<text x="40" y="${y}" font-family="${SANS}" font-size="14" fill="${T.muted}">${tspans(l, T)}</text>\n`; y += 22; }
-  const h = y + 8;
-  return svg(W, h, [...PRESENTATION, PRINCIPE].join(' ').replaceAll('**', ''), `${carte(W, h, T)}\n${corps}`);
+  // Marge du bas égale à celle du haut : dernière ligne de base + 32 px
+  const h = y - lh - 12 + 32;
+  return svg(W, h, PRESENTATION.join(' ').replaceAll('**', ''), `${carte(W, h, T)}\n${corps}`);
 }
 
 // --- Boutons de contact ----------------------------------------------------------------
@@ -393,7 +389,7 @@ await navigateur.close();
 // Image à deux thèmes : GitHub choisit la source selon le thème du visiteur
 const pic = (base, alt, w = '100%') => `<picture><source media="(prefers-color-scheme: dark)" srcset="assets/${base}-sombre.svg"><img src="assets/${base}-clair.svg" alt="${esc(alt).replace(/"/g, '&quot;')}" width="${w}"></picture>`;
 const lien = (href, base, alt, w) => `<a href="${href}">${pic(base, alt, w)}</a>`;
-const altPresentation = [...PRESENTATION, PRINCIPE].join(' ').replaceAll('**', '');
+const altPresentation = PRESENTATION.join(' ').replaceAll('**', '');
 const LIENS_BOUTONS = { site: 'https://remim.me', linkedin: 'https://www.linkedin.com/in/remi-moreau-dubois', english: 'https://remim.me/en/' };
 const readme = `<!-- Généré par outils/generer.mjs : modifier le script, pas ce fichier -->
 

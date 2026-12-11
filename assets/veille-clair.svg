@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="196" viewBox="0 0 960 196" role="img" aria-label="Veille technologique : Cybersécurité, La cybersécurité des PME industrielles ; Intelligence artificielle, L'IA dans les entreprises : usages, risques et encadrement ; Facturation électronique, La facturation électronique obligatoire (réforme 2026-2027). Synthèses sur remim.me/veille.">
+<rect x="0.5" y="0.5" width="959" height="195" rx="14" fill="#fbfaf7" stroke="#e2dfd8"/>
+<text x="40" y="40" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5f5b55">Collecte chaque lundi · résumés par IA · synthèses commentées · sur mon homelab</text>
+<text x="920" y="40" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#b83c0a">remim.me/veille →</text>
+<rect x="40.5" y="60.5" width="281.6666666666667" height="104" rx="10" fill="#f3f1ec" stroke="#e2dfd8"/>
+<text x="58" y="88" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#b83c0a">01</text>
+<text x="58" y="114" font-family="Inter, 'Helvetica Neue', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#141413">Cybersécurité</text>
+<text x="58" y="138" font-family="Inter, 'Helvetica Neue', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#5f5b55">La cybersécurité des PME industrielles</text>
+<rect x="339.1666666666667" y="60.5" width="281.6666666666667" height="104" rx="10" fill="#f3f1ec" stroke="#e2dfd8"/>
+<text x="356.6666666666667" y="88" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#b83c0a">02</text>
+<text x="356.6666666666667" y="114" font-family="Inter, 'Helvetica Neue', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#141413">Intelligence artificielle</text>
+<text x="356.6666666666667" y="138" font-family="Inter, 'Helvetica Neue', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#5f5b55">L'IA dans les entreprises : usages,</text>
+<text x="356.6666666666667" y="157" font-family="Inter, 'Helvetica Neue', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#5f5b55">risques et encadrement</text>
+<rect x="637.8333333333334" y="60.5" width="281.6666666666667" height="104" rx="10" fill="#f3f1ec" stroke="#e2dfd8"/>
+<text x="655.3333333333334" y="88" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#b83c0a">03</text>
+<text x="655.3333333333334" y="114" font-family="Inter, 'Helvetica Neue', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#141413">Facturation électronique</text>
+<text x="655.3333333333334" y="138" font-family="Inter, 'Helvetica Neue', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#5f5b55">La facturation électronique obligatoire</text>
+<text x="655.3333333333334" y="157" font-family="Inter, 'Helvetica Neue', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#5f5b55">(réforme 2026-2027)</text>
+</svg>

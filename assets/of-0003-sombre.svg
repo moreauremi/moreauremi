@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="78" viewBox="0 0 960 78" role="img" aria-label="OF/2026/0003 · Flux de production avec sous-traitance dans Open-Prod · 16 oct. 2026 · 1Life · Open-Prod · Livré · Open-Prod 10, Odoo, MES, QWeb, Lecteur de codes-barres">
+<rect x="0.5" y="0.5" width="959" height="77" rx="12" fill="#0b0b0a" stroke="#262421"/>
+<text x="24" y="43" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#d6d1c9">OF/2026/0003</text>
+<text x="150" y="33" font-family="Inter, 'Helvetica Neue', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f2efe9">Flux de production avec</text>
+<text x="150" y="52" font-family="Inter, 'Helvetica Neue', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f2efe9">sous-traitance dans Open-Prod</text>
+<text x="150" y="71" font-family="Inter, 'Helvetica Neue', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#a39d94">16 oct. 2026</text>
+<rect x="440" y="36" width="7" height="7" rx="1.5" fill="#7aa2ff"/>
+<text x="455" y="43.5" font-family="Inter, 'Helvetica Neue', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#d6d1c9">1Life · Open-Prod</text>
+<rect x="585" y="38" width="11" height="3" rx="1.5" fill="#4fd16b"/><rect x="599" y="38" width="11" height="3" rx="1.5" fill="#4fd16b"/><rect x="613" y="38" width="11" height="3" rx="1.5" fill="#4fd16b"/>
+<text x="635" y="43.5" font-family="Inter, 'Helvetica Neue', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#4fd16b">Livré</text>
+<rect x="750" y="28" width="99.828359375" height="22" rx="5" fill="#1b1a18"/><text x="757" y="43" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#d6d1c9">Open-Prod 10</text>
+<text x="857.828359375" y="43" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#a39d94">+4</text>
+<text x="932" y="44" text-anchor="end" font-family="Inter, 'Helvetica Neue', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#a39d94">→</text>
+</svg>
